@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050505;
+  --color-surface: #0A0A0C;
+  --color-sonyBlue: #0050FF;
+  --color-sonyCyan: #00D6FF;
+}
+
+:root {
+  /* Fluid Typography: min-size, preferred size (calc based on vw), max-size */
+  /* Hero title: 32px on 320px screens -> up to 80px on desktop */
+  --text-hero: clamp(2rem, 5vw + 1rem, 5rem);
+  
+  /* H2 title: 28px on mobile -> 56px on desktop */
+  --text-h2: clamp(1.75rem, 4vw + 0.5rem, 3.5rem);
+  
+  /* Body text: 16px on mobile -> 18px on desktop */
+  --text-body: clamp(1rem, 1vw + 0.5rem, 1.125rem);
+  
+  /* Fluid spacing for margins/padding */
+  --spacing-fluid: clamp(1rem, 3vw, 3rem);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: white;
+    font-family: "Inter", "SF Pro Display", -apple-system, sans-serif;
+    overflow-x: hidden;
+    /* Safe areas */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    /* Touch optimization */
+    touch-action: pan-y;
+    
+    /* Apple/Awwwards Typography Polish */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1;
+    font-optical-sizing: auto;
+  }
+
+  /* Premium bezier transitions */
+  * {
+    --ease-premium: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  /* Accessibility: Reduced Motion overrides */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
